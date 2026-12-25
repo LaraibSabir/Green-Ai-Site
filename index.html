@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green AI | Laraib Sabir</title>
+<meta name="description" content="Notes and small experiments on Green AI and energy-efficient software engineering: how testing and performance analysis can inform greener software design.">
+<meta name="theme-color" content="#1E3A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --moss:#1E3A2B; --fern:#4C8F5E; --lichen:#C9DDBF;
+  --bg:#EEF3EC; --ink:#14241B; --muted:#4F6357; --rule:#C5D3C3;
+  --link:#2F6B43;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0E1913; --ink:#E4EEE3; --muted:#9DB2A2; --rule:#23382B; --link:#8FD3A0;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--fern);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* hero */
+.hero{background:var(--moss);color:#EAF3E8;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:640px;height:640px;color:var(--lichen);opacity:.22;pointer-events:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;position:relative}
+nav .brand{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:#EAF3E8;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{color:#CFE3CB;text-decoration:none;font-size:.98rem}
+nav ul a:hover{color:#fff;text-decoration:underline}
+.hero-body{padding:72px 0 104px;position:relative;max-width:720px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,8vw,5.6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 28px}
+.lede{font-size:1.2rem;color:#CFE3CB;max-width:34em;margin:0 0 36px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem}
+.btn.primary{background:var(--lichen);color:var(--moss)}
+.btn.primary:hover{background:#fff}
+.btn.ghost{border:1.5px solid #7FA88A;color:#EAF3E8}
+.btn.ghost:hover{border-color:#fff}
+
+/* sections */
+section{padding:72px 0 8px}
+h2{font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:-.01em;margin:0 0 8px}
+.intro{color:var(--muted);margin:0 0 32px;max-width:36em}
+dl{margin:0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid var(--rule)}
+dt{font-family:var(--serif);font-size:1.2rem;font-weight:600}
+dd{margin:0;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.95rem;color:var(--muted);margin-top:6px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--fern)}
+.empty{border:1.5px dashed var(--rule);border-radius:10px;padding:28px;color:var(--muted)}
+.empty strong{color:var(--ink);font-family:var(--serif);font-size:1.15rem;display:block;margin-bottom:6px}
+.note{margin-top:24px;color:var(--muted);font-size:.98rem}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-weight:500}
+footer{margin-top:88px;border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--muted);font-size:.95rem}
+
+@media (max-width:700px){
+  body{font-size:17px}
+  nav{flex-direction:column;align-items:flex-start;gap:14px}
+  nav ul{gap:18px;flex-wrap:wrap}
+  .hero svg{right:-260px;width:520px;height:520px}
+  .hero-body{padding:40px 0 72px}
+  .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <ellipse cx="200" cy="200" rx="190" ry="170"/>
+    <ellipse cx="205" cy="195" rx="165" ry="146"/>
+    <ellipse cx="210" cy="192" rx="140" ry="124"/>
+    <ellipse cx="214" cy="190" rx="116" ry="102"/>
+    <ellipse cx="218" cy="188" rx="92" ry="80"/>
+    <ellipse cx="221" cy="186" rx="68" ry="58"/>
+    <ellipse cx="224" cy="185" rx="44" ry="36"/>
+    <ellipse cx="226" cy="184" rx="22" ry="17"/>
+  </svg>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">Green AI</a>
+      <ul>
+        <li><a href="#focus">Focus areas</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#experiments">Experiments</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <div class="hero-body" id="top">
+      <h1>Software that does more with less.</h1>
+      <p class="lede">I'm exploring how testing and performance analysis can help software, and AI systems in particular, use less energy and fewer resources. This site is where I keep what I learn and what I measure.</p>
+      <div class="btns">
+        <a class="btn primary" href="#experiments">See the plan</a>
+        <a class="btn ghost" href="https://github.com/LaraibSabir/Green-Ai-Site">View the repo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="focus">
+    <h2>Focus areas</h2>
+    <p class="intro">Four questions I want to understand better, coming from a QA and data-analytics background.</p>
+    <dl>
+      <div class="row"><dt>Energy-efficient software</dt><dd>How design and coding choices change the resources a program uses.</dd></div>
+      <div class="row"><dt>Software quality in AI-driven systems</dt><dd>How to test applications that rely on AI, and what "working well" should include beyond a correct answer.</dd></div>
+      <div class="row"><dt>Data-driven performance analysis</dt><dd>Measuring runtime and resource use first, then reading the numbers before changing anything.</dd></div>
+      <div class="row"><dt>Applied software testing</dt><dd>Practical testing methods, and what they can reveal about efficiency.</dd></div>
+    </dl>
+  </section>
+
+  <section id="notes">
+    <h2>Notes</h2>
+    <p class="intro">Short write-ups of what I'm learning.</p>
+    <div class="empty">
+      <strong>No notes yet.</strong>
+      The first one will cover how to measure the energy use of a test run.
+    </div>
+  </section>
+
+  <section id="experiments">
+    <h2>Experiments</h2>
+    <p class="intro">Small measurements I run myself, on my own projects.</p>
+    <dl>
+      <div class="row">
+        <dt>Test suite energy baseline</dt>
+        <dd>Measure the runtime and estimated energy use of the test suite from one of my own projects.<br><span class="status">Planned</span></dd>
+      </div>
+      <div class="row">
+        <dt>Before and after</dt>
+        <dd>Apply small optimizations and compare the results against the baseline.<br><span class="status">Planned</span></dd>
+      </div>
+    </dl>
+    <p class="note">Results will appear here only after I have measured them.</p>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="intro">I'm Laraib Sabir, a Software Engineering graduate (BIIT, 2026) with a background in software testing and data analytics. I'm extending that into one question: how can testing and performance analysis inform greener software design?</p>
+    <p class="note" style="margin-top:0">This is an early-stage project. Nothing on this site is published research yet.</p>
+    <div class="links">
+      <a href="https://laraibdev.vercel.app">Portfolio</a>
+      <a href="https://www.linkedin.com/in/laraib-sabir-a06081369">LinkedIn</a>
+      <a href="https://github.com/LaraibSabir/Green-Ai-Site">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Laraib Sabir</div>
+</footer>
+
+</body>
+</html>
